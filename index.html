@@ -110,21 +110,36 @@ footer{text-align:center;color:var(--mut);margin-top:30px;font-size:14px;line-he
 </div>
 
 <footer>© RIAMO — Tous mes liens</footer>
+<!--RL-->
+<style>
+.tile .e,.social .si{position:relative;overflow:hidden;display:grid;place-items:center}
+.tile .e{width:38px;height:38px;margin:0 auto 6px;border-radius:10px;font-size:22px}
+.tile .e img{display:block;width:100%;height:100%;object-fit:cover}
+.social .si{height:36px;width:auto;min-width:36px;max-width:100%;margin:0 auto 6px;border-radius:9px;font-size:16px}
+.social .si img{display:block;max-height:30px;max-width:84px;width:auto;height:auto;object-fit:contain}
+.social:not(.ref) .si img{width:36px;height:36px;max-height:36px;max-width:36px;object-fit:cover}
+.social .si.rl{background:#fff!important;padding:3px 6px}
+.social:not(.ref) .si.rl{padding:0;width:36px}
+.tile .e.rl,.social .si.rl{font-size:0}
+</style>
 <script>
 (function(){
-  var G="https://www.google.com/s2/favicons?sz=128&domain=";
-  document.querySelectorAll("[data-own],[data-k]").forEach(function(box){
-    var u=[];
-    if(box.dataset.own)u.push(box.dataset.own);
-    if(box.dataset.k){["png","jpg","jpeg","webp"].forEach(function(e){u.push("logos/"+box.dataset.k+"."+e)})}
-    if(box.dataset.d)u.push(G+box.dataset.d);
-    var img=new Image(),i=0;
-    img.alt="";img.decoding="async";
-    img.onerror=function(){i++;if(i<u.length){img.src=u[i]}else{img.remove()}};
-    img.onload=function(){if(img.naturalWidth<16){img.onerror();return}box.classList.add("has");box.appendChild(img)};
+  var M=[["riamoradio","radio"],["riamo-radio","radio"],["meteo","meteo"],["carburant","carburant"],["coran","coran"],["gpsworld","gps"],["nunito","nunito"],["riamoshop","shop"],["actu","actu"],
+   ["youtube.","youtube"],["youtu.be","youtube"],["instagram.","instagram"],["tiktok.","tiktok"],["facebook.","facebook"],["fb.com","facebook"],["snapchat.","snapchat"],["x.com","x"],["twitter.","x"],
+   ["bour.so","boursobank"],["boursobank","boursobank"],["revolut.","revolut"],["trade.re","traderepublic"],["traderepublic","traderepublic"],["py.pl","paypal"],["paypal.","paypal"],["sumup.","sumup"],
+   ["onelink.me","autodoc"],["autodoc","autodoc"],["crypto.com","cryptocom"],["vinted.","vinted"],["binance.","binance"]];
+  function key(h){h=h.toLowerCase().replace(/^https?:\/\/(www\.)?/,"");for(var i=0;i<M.length;i++){if(h.indexOf(M[i][0])>-1)return M[i][1]}return null}
+  document.querySelectorAll(".tile,.social a").forEach(function(a){
+    var h=a.querySelector(".e,.si"),k=key(a.getAttribute("href")||"");
+    if(!h||!k)return;
+    var u=["png","jpg","jpeg","webp"].map(function(e){return "logos/"+k+"."+e}),i=0,img=new Image();
+    img.alt="";
+    img.onerror=function(){i++;if(i<u.length){img.src=u[i]}};
+    img.onload=function(){if(img.naturalWidth<16)return;h.innerHTML="";h.classList.add("rl");h.appendChild(img)};
     img.src=u[0];
   });
 })();
 </script>
+<!--/RL-->
 </body>
 </html>
